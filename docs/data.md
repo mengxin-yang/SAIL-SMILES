@@ -35,8 +35,6 @@ python -m sail_smiles.corpus calibrate --root data/corpus --workers 16
 
 ## 2. Reported transfer panel
 
-The historical transfer program also included QM7, SIDER, BBBP and MUV. This release defaults to the **reported 11-dataset analysis**, not a claim that only 11 were screened or that this subset was prospectively selected. The wider exclusion set remains intact. BBBP also contributes unlabeled structures to the representation analyses.
-
 | Domain | Dataset | Evaluation input under dataset directory | Outputs | Split | Primary metric |
 |---|---|---|---:|---|---|
 | Quantum mechanics | QM8 | qm8.csv | 12 | Random | Standardized MAE |
