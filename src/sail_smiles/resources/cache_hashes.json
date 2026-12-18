@@ -1,0 +1,22 @@
+{
+  "AP": {
+    "neighbors.npy": "64cd7f573c9a1bc665c29cc75e05cfbdaa37fc6dd236e5c95ac8bcd928d3f5fe",
+    "features.npy": "bfaa367870cb47100c2aa7993bdc8a6de758b70ac2c1482ef431e3ab00ee1b3c",
+    "counts.npy": "712ab99a70244b3d080b3da57a2ee20f2bceef7f15860aae1f8ef623a5444f50",
+    "indptr.npy": "ab7bbb81bc7ac9366c5eec9e8f4d039a83761562b6fcead34a97106dcc08f1b6"
+  },
+  "FM": {
+    "neighbors.npy": "3ae5d451840693b6f1f03e9c892cc57ffd79b38d91648f4ec6b6fbb5bf05955a",
+    "features.npy": "aa6aabb110cda78c4a2d8998b561a25990b0287833ef34542ab31a7f763637d6",
+    "indptr.npy": "71edc728aad6dd2bc430ec90e895b78745a2d630734c7bd2f436d3d49f51543d"
+  },
+  "Morgan": {
+    "neighbors.npy": "eba552e149401ed3c297bc083e47242f8c8d1b56438389db5eacacc4cd3a394f",
+    "features.npy": "b10585b71d9818a4e1d6a254da5d9244f89426d7f34e97bb696ff5b9e73e7ffc",
+    "indptr.npy": "e83ee8efa137fcd70a311dda84ed09d61c0c7f4eeb47e451ce268740eb366bbc"
+  },
+  "TT": {
+    "neighbors.npy": "956cfea17aec31a563f2ae708369f089367c687e0267b846fdc4d3d9eb256d85",
+    "packed.npy": "949816f4652e8a44761305e48c0cd1c125ff62174426fc8e9629afcbd047bd4d"
+  }
+}

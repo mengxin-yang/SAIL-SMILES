@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software and the associated manuscript when referring to SAIL-SMILES."
+type: software
+title: "SAIL-SMILES: Learning from Structural Similarity in Contrastive SMILES Pretraining"
+version: "1.0.0"
+date-released: 2026-12-18
+authors:
+  - family-names: Yang
+    given-names: Mengxin
+  - family-names: Wu
+    given-names: Haichao
+repository-code: "https://github.com/mengxin-yang/SAIL-SMILES"
+keywords:
+  - molecular representation learning
+  - SMILES
+  - contrastive learning
+  - molecular property prediction

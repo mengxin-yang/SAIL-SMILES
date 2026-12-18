@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77,<81", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sail-smiles"
+version = "1.0.0"
+description = "Learning from structural similarity in contrastive SMILES pretraining"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [{name = "Mengxin Yang"}, {name = "Haichao Wu"}]
+license-files = ["LICENSE"]
+dependencies = [
+    "torch==2.7.1",
+    "numpy==2.4.6",
+    "rdkit==2026.3.3",
+    "smirk==0.2.0",
+    "tokenizers==0.22.2",
+    "transformers==4.57.6",
+    "safetensors>=0.6,<1",
+]
+
+[project.optional-dependencies]
+research = [
+    "faiss-cpu==1.12.0",
+    "scipy==1.17.1; python_version == '3.11'",
+    "scipy==1.18.1; python_version == '3.12'",
+    "scikit-learn==1.7.2",
+    "iterative-stratification==0.1.9",
+    "pandas==2.3.3",
+    "openpyxl==3.1.5",
+    "pyarrow==20.0.0",
+    "rapidfuzz==3.14.3",
+    "threadpoolctl==3.6.0",
+]
+test = ["pytest>=8.4,<10", "ruff==0.14.14"]
+
+[project.urls]
+Repository = "https://github.com/mengxin-yang/SAIL-SMILES"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+sail_smiles = ["resources/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 108
+target-version = "py311"

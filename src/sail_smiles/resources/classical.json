@@ -1,0 +1,140 @@
+{
+  "LINEAR": {
+    "regression": [
+      {
+        "alpha": 0.01
+      },
+      {
+        "alpha": 0.1
+      },
+      {
+        "alpha": 1
+      },
+      {
+        "alpha": 10
+      },
+      {
+        "alpha": 100
+      },
+      {
+        "alpha": 1000
+      }
+    ],
+    "classification": [
+      {
+        "C": 0.001
+      },
+      {
+        "C": 0.01
+      },
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1
+      },
+      {
+        "C": 10
+      },
+      {
+        "C": 100
+      }
+    ]
+  },
+  "SVM": {
+    "regression": [
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1
+      },
+      {
+        "C": 10
+      },
+      {
+        "C": 100
+      },
+      {
+        "C": 1000
+      },
+      {
+        "C": 10000
+      }
+    ],
+    "classification": [
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1
+      },
+      {
+        "C": 10
+      },
+      {
+        "C": 100
+      },
+      {
+        "C": 1000
+      },
+      {
+        "C": 10000
+      }
+    ]
+  },
+  "ET": {
+    "regression": [
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 1
+      },
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 3
+      },
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 5
+      },
+      {
+        "max_features": 1.0,
+        "min_samples_leaf": 1
+      },
+      {
+        "max_features": 1.0,
+        "min_samples_leaf": 3
+      },
+      {
+        "max_features": 1.0,
+        "min_samples_leaf": 5
+      }
+    ],
+    "classification": [
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 1
+      },
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 3
+      },
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 5
+      },
+      {
+        "max_features": 1.0,
+        "min_samples_leaf": 1
+      },
+      {
+        "max_features": 1.0,
+        "min_samples_leaf": 3
+      },
+      {
+        "max_features": 1.0,
+        "min_samples_leaf": 5
+      }
+    ]
+  }
+}

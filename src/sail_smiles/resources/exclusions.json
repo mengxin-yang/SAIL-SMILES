@@ -1,0 +1,250 @@
+{
+  "datasets": [
+    {
+      "name": "QM7",
+      "files": [
+        {
+          "path": "raw/QM7/qm7.mat",
+          "sha256": "fd6c26c1086887310518e6a6da778253bc5d3ceb8166007a679a740fff9ee6ea",
+          "bytes": 17884280,
+          "validation": {
+            "rows": 7165
+          }
+        },
+        {
+          "path": "raw/QM7/qm7.csv",
+          "sha256": "bd5ecd087ab346856f02d8e4fa7a2f5d57bb1f5991730f9e2833f054cf3b7ce5",
+          "bytes": 409378,
+          "validation": {
+            "rows": 6834
+          }
+        }
+      ]
+    },
+    {
+      "name": "QM7b",
+      "files": [
+        {
+          "path": "raw/QM7b/qm7b.mat",
+          "sha256": "e2a9d670d86eba769fa7b5eadeb592184067d2ec12468b1a220bfc38502dda61",
+          "bytes": 16067096,
+          "validation": {
+            "rows": 7211
+          }
+        }
+      ]
+    },
+    {
+      "name": "QM8",
+      "files": [
+        {
+          "path": "raw/QM8/qm8.csv",
+          "sha256": "3e70e56805edb2f0796b64f96af9b53dd8cca408d775612d47123f7d2da7d61d",
+          "bytes": 4719270,
+          "validation": {
+            "rows": 21786
+          }
+        }
+      ]
+    },
+    {
+      "name": "QM9",
+      "files": [
+        {
+          "path": "raw/QM9/qm9.csv",
+          "sha256": "3e668f8c34e4bc392a90d417a50a5eed3b64b842a817a633024bdc054c68ccb4",
+          "bytes": 29856825,
+          "validation": {
+            "rows": 133885
+          }
+        }
+      ]
+    },
+    {
+      "name": "ESOL",
+      "files": [
+        {
+          "path": "raw/ESOL/delaney-processed.csv",
+          "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+          "bytes": 96699,
+          "validation": {
+            "rows": 1128
+          }
+        }
+      ]
+    },
+    {
+      "name": "FreeSolv",
+      "files": [
+        {
+          "path": "raw/FreeSolv/SAMPL.csv",
+          "sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72",
+          "bytes": 32060,
+          "validation": {
+            "rows": 642
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lipophilicity",
+      "files": [
+        {
+          "path": "raw/Lipophilicity/Lipophilicity.csv",
+          "sha256": "aed41590cb30609d51d8e08ad3ff06495a76e80e211358801f596b10da69bacd",
+          "bytes": 282606,
+          "validation": {
+            "rows": 4200
+          }
+        }
+      ]
+    },
+    {
+      "name": "PCBA",
+      "files": [
+        {
+          "path": "raw/PCBA/pcba.csv.gz",
+          "sha256": "b429a13ff6310aabb2d5ae1f41ea9d9c025e2c73fbf733cea33a62b4f163db19",
+          "bytes": 15449358,
+          "validation": {
+            "rows": 437929
+          }
+        }
+      ]
+    },
+    {
+      "name": "MUV",
+      "files": [
+        {
+          "path": "raw/MUV/muv.csv.gz",
+          "sha256": "b47b5e92b2b76ed2f665a2e3c8795051cab6d394b3a7c7a88b3f0188cda558a0",
+          "bytes": 1755511,
+          "validation": {
+            "rows": 93087
+          }
+        }
+      ]
+    },
+    {
+      "name": "HIV",
+      "files": [
+        {
+          "path": "raw/HIV/HIV.csv",
+          "sha256": "9ffa7fe57dc86c342627ee1d5255e937e2ab812393c73c4d16c697022f6e1d22",
+          "bytes": 2193844,
+          "validation": {
+            "rows": 41127
+          }
+        }
+      ]
+    },
+    {
+      "name": "BACE",
+      "files": [
+        {
+          "path": "raw/BACE/bace.csv",
+          "sha256": "f3fb9ce90bada3e2bd6148b0df13f8f8145a357bf87df0dd5b391ede974fc737",
+          "bytes": 3897767,
+          "validation": {
+            "rows": 1513
+          }
+        }
+      ]
+    },
+    {
+      "name": "BBBP",
+      "files": [
+        {
+          "path": "raw/BBBP/BBBP.csv",
+          "sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+          "bytes": 148743,
+          "validation": {
+            "rows": 2050
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tox21",
+      "files": [
+        {
+          "path": "raw/Tox21/tox21.csv.gz",
+          "sha256": "45d09792492ce049039dd24aa27b07fc79ce20c573187d4d90bcd178c0c0d360",
+          "bytes": 122925,
+          "validation": {
+            "rows": 7831
+          }
+        }
+      ]
+    },
+    {
+      "name": "ToxCast",
+      "files": [
+        {
+          "path": "raw/ToxCast/toxcast_data.csv.gz",
+          "sha256": "02c8b96da666884a13746e4891fc10b4f81f51fa14e0060df1db7da0223b46c6",
+          "bytes": 404948,
+          "validation": {
+            "rows": 8597
+          }
+        }
+      ]
+    },
+    {
+      "name": "SIDER",
+      "files": [
+        {
+          "path": "raw/SIDER/sider.csv.gz",
+          "sha256": "4cc7ccb20dded475853c583596e227116c222c6ca7dbb40159bdbe9ee3f099b9",
+          "bytes": 34759,
+          "validation": {
+            "rows": 1427
+          }
+        }
+      ]
+    },
+    {
+      "name": "ClinTox",
+      "files": [
+        {
+          "path": "raw/ClinTox/clintox.csv.gz",
+          "sha256": "7324a84a180ad9068d3847677c85d58e8432e82b3ae6ac95cf0e98b3a58d9697",
+          "bytes": 19870,
+          "validation": {
+            "rows": 1484
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDBbind",
+      "files": [
+        {
+          "path": "raw/PDBbind/pdbbind_v2015.tar.gz",
+          "sha256": "c9e97d7b016f49ee7898832782f36c0167be9874206408c7589b9d28f0958d9e",
+          "bytes": 2051032624,
+          "validation": {
+            "counts": {
+              "_ligand.sdf": 11918
+            }
+          }
+        },
+        {
+          "path": "raw/PDBbind/pdbbind_v2013_core_set.tar.gz",
+          "sha256": "aa98eaeb010adf52c6268579975b125e6e12336bc2fe0c3d7817b6927721922f",
+          "bytes": 45317121,
+          "validation": {
+            "counts": {
+              "_ligand.sdf": 195
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "files": {
+    "connectivity.txt": "bf1342f52a74d46fac66e2ba888a9abb52132c4081035cf4887a12bae6764811",
+    "compositions.txt": "3fdf85c9ba1306d4a8492e929377d8fc75a4078d78023980a6f2a4936d8b0d6c",
+    "graphs.tsv": "a2d04f7f82160615234a1a92f6696533f7f45a7c0eb7638fa5d8b667734834dd"
+  }
+}
