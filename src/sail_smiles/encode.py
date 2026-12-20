@@ -10,11 +10,11 @@ from safetensors import safe_open
 from safetensors.torch import save_file
 
 from .data import Vocabulary, canonicalize_smiles, load_smirk_tokenizer, tokenize_smiles
-from .files import atomic_json, reference
+from .files import atomic_json, reference, verify
 from .indexed_corpus import sha256
 from .model import SmilesTransformerEncoder
 from .protocol import ARCH, ARMS, CORPUS_HASH, INITIAL_HASH
-from .vocabulary import tokens
+from .vocabulary import VOCAB_SHA256, tokens, vocabulary_bytes
 
 
 def vocabulary():
@@ -46,10 +46,22 @@ def get_encoder(arm, checkpoint=None, *, projection=False):
     path = Path(checkpoint)
     archived = reference("checkpoints.json")
     if path.suffix == ".safetensors":
-        if projection:
-            raise ValueError("z128 requires the full pretraining checkpoint")
         with safe_open(path, framework="pt", device="cpu") as f:
             meta = f.metadata() or {}
+            if meta.get("format") == "SAIL-SMILES/h512+z128":
+                expected = reference("release_weights.json").get(arm)
+                if not expected or meta.get("arm") != arm or meta.get("source_sha256") != archived[arm]:
+                    raise ValueError("Wrong released checkpoint")
+                verify(path, expected)
+                vocabulary_bytes()  # Check the locally reconstructed token order.
+                if meta.get("vocab_sha256") != VOCAB_SHA256:
+                    raise ValueError("Wrong release vocabulary")
+                model.load_state_dict({k: f.get_tensor(k) for k in f.keys()}, strict=True)
+                if not projection:
+                    model.projection = torch.nn.Identity()
+                return model
+            if projection:
+                raise ValueError("z128 requires a complete pretraining checkpoint")
             if meta.get("arm") != arm or meta.get("format") != "SAIL-SMILES/h512":
                 raise ValueError("Wrong exported encoder")
             source = meta.get("source_sha256", "")
