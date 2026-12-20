@@ -26,6 +26,14 @@ python -m ruff check src tests paper_checks
 
 The unit tests require no private inputs. The two-process test requires local loopback networking. Run Python without `-O` or `PYTHONOPTIMIZE`: the original research code uses assertions for some data-integrity checks. The [quick start](../README.md) exercises cache creation and a training step separately. Do not interpret its synthetic inputs as held-out measurements.
 
+## Pretrained weight supplement
+
+The [four release assets](../README.md#pretrained-models) were traced from downstream configurations to their final pretraining records. The original `v1.0.0` loader accepts local encoder-only exports, not these combined files. The [verified loader](https://github.com/mengxin-yang/SAIL-SMILES/blob/261777c2a161733a694753f69689053b4a7973e2/src/sail_smiles/encode.py) was tested from a fresh anonymous clone on Windows CPU with the dependencies above and safetensors 0.6.2.
+
+- **File identity.** For each of A, C, H and S, all 104 FP32 tensors matched the archived keys, shapes, dtypes and bytes. Each separate download passed its [SHA-256 check](https://github.com/mengxin-yang/SAIL-SMILES/releases/download/v1.0.0/SHA256SUMS.txt). The four encoders have distinct tensor digests.
+- **Features.** For ten test SMILES, the original and downloaded models agreed exactly on h512 and z128 under identical CPU/FP32 evaluation, both individually and in a mixed-length batch. Eleven extra padding positions did not change either output. Switching between single and batched execution gave a maximum absolute difference of about `2.86e-6`, consistent with floating-point rounding. Bitwise agreement is not assumed across platforms.
+- **Adaptation.** For each file, a synthetic one-task example exercised initialization, forward and backward passes and one optimizer update in both LoRA and full modes. This checks the training path, not prediction accuracy.
+
 ## Release audit
 
 The comparisons below used author-held records, not fresh paper-scale training. Counts describe checks, not performance. These inputs are **not** embedded in the package.

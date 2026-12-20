@@ -16,14 +16,27 @@ Neighbor-assisted sampling and soft supervision are separate interventions. Comp
 
 This repository provides code for the 11 MoleculeNet datasets reported in the manuscript and the activity-cliff analysis across 30 MoleculeACE cohorts.
 
-This is a **source-only** release. It contains the research implementation, frozen configurations, verification hashes, tests and commands. It does **not** contain datasets, molecular record lists, model weights, predictions, seed-level scores or manuscript files. [Input requirements](docs/data.md) distinguish recoverable public sources from exact historical files. Some paper runs require archives not distributed here.
+The [v1.0.0 release](https://github.com/mengxin-yang/SAIL-SMILES/releases/tag/v1.0.0) provides **four pretrained models** as separate assets. The Git checkout contains code, configurations, hashes and tests, not weights, datasets, molecule lists, predictions, score tables or manuscripts. Exact reproduction of some experiments requires [external inputs](docs/data.md).
 
 | Starting point | What you can do |
 |---|---|
 | This checkout alone, with dependencies | Test the objective, run a one-step synthetic example, or exercise an untrained encoder. |
-| A verified final checkpoint | Extract 512-dimensional features or export encoder-only tensors locally. |
+| A, C, H or S weights | Extract 512-dimensional features, inspect the contrastive projection or initialize a downstream model. |
 | Matching data and checkpoints | Run paired downstream experiments, frozen probes, neighborhood analyses and activity-cliff evaluation. |
 | Four external CSV exports | Recalculate paper comparisons without PyTorch, GPUs or a new fit. |
+
+## Pretrained models
+
+Each file contains the FP32 encoder and projection head after 16 epochs on five million PubChem molecules (seed 42). **C** uses topological torsion (TT) similarity with the Kulczynski coefficient. H and S share C's batches and SMILES views. No weights are provided for B, D, E or F.
+
+| Model | Pretraining batches | Target | FP32 weights |
+|---|---|---|---|
+| A | Random | Molecular identity only | [SAIL-SMILES-A.safetensors](https://github.com/mengxin-yang/SAIL-SMILES/releases/download/v1.0.0/SAIL-SMILES-A.safetensors) |
+| C | TT neighbors | TT/Kulczynski soft targets | [SAIL-SMILES-C.safetensors](https://github.com/mengxin-yang/SAIL-SMILES/releases/download/v1.0.0/SAIL-SMILES-C.safetensors) |
+| H | Matched to C | Molecular identity only | [SAIL-SMILES-H.safetensors](https://github.com/mengxin-yang/SAIL-SMILES/releases/download/v1.0.0/SAIL-SMILES-H.safetensors) |
+| S | Matched to C | Shuffled soft-target recipients | [SAIL-SMILES-S.safetensors](https://github.com/mengxin-yang/SAIL-SMILES/releases/download/v1.0.0/SAIL-SMILES-S.safetensors) |
+
+The `v1.0.0` source archives predate the combined weights format. Use the [verified loader](https://github.com/mengxin-yang/SAIL-SMILES/blob/261777c2a161733a694753f69689053b4a7973e2/src/sail_smiles/encode.py) pinned below or a compatible later checkout. Keep this guide open: it was added after the loader commit. All rights reserved; no additional license is granted for the weights.
 
 ## Install
 
@@ -32,6 +45,7 @@ Use Python 3.11 or 3.12. These examples use a POSIX shell. Use the research extr
 ```bash
 git clone https://github.com/mengxin-yang/SAIL-SMILES.git
 cd SAIL-SMILES
+git switch --detach 261777c2a161733a694753f69689053b4a7973e2
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -41,6 +55,42 @@ python -m pytest -q
 ```
 
 For GPU runs, install the appropriate PyTorch 2.7.1 build before installing the project. The corpus builder needs Linux and GNU sort. See [runtime notes](docs/validation.md) for platform-sensitive initialization and numerical checks.
+
+## Use a trained encoder
+
+Download one file from the table above, or run the following in a fresh directory for all four (about 416 MB). Verify against [SHA256SUMS.txt](https://github.com/mengxin-yang/SAIL-SMILES/releases/download/v1.0.0/SHA256SUMS.txt). The loader also checks each file against the [pinned digests](src/sail_smiles/resources/release_weights.json).
+
+```bash
+base=https://github.com/mengxin-yang/SAIL-SMILES/releases/download/v1.0.0
+curl -fLO "$base/SHA256SUMS.txt"
+for arm in A C H S; do
+  curl -fLO "$base/SAIL-SMILES-$arm.safetensors"
+done
+sha256sum -c SHA256SUMS.txt
+```
+
+On CPU, the encoder returns one **h512** vector per input in the original order. Request the projection explicitly to also obtain **z128** before contrastive normalization.
+
+```python
+from sail_smiles.encode import embed, get_encoder, tokenize
+
+path = "SAIL-SMILES-C.safetensors"
+encoder = get_encoder("C", path)
+one = embed(encoder, tokenize(["CCO"]))
+print(one.shape)  # (1, 512)
+
+model = get_encoder("C", path, projection=True)
+h, z = embed(model, tokenize(["CCO", "CC(=O)O", "c1ccccc1"]), projection=True)
+print(h.shape, z.shape)  # (3, 512) (3, 128)
+```
+
+To write features to disk:
+
+```bash
+python -m sail_smiles.encode C --checkpoint SAIL-SMILES-C.safetensors --smiles CCO 'CC(=O)O' --output features.npy
+```
+
+These are pretrained representations, **not fitted property predictors**. See [tokenization and downstream initialization](docs/training.md#released-weights) for LoRA and full fine-tuning.
 
 ## Quick start without weights
 
@@ -63,16 +113,6 @@ model = get_encoder("G")
 h = embed(model, tokenize(["CCO", "CC(=O)O"]))
 print(h.shape)  # (2, 512)
 ```
-
-## Use a trained encoder
-
-With your own matching final C checkpoint, replace the untrained initialization above with `get_encoder("C", "runs/pretrain/C/model.pt")`. Alternatively, use the CLI:
-
-```bash
-python -m sail_smiles.encode C --checkpoint runs/pretrain/C/model.pt --smiles CCO 'CC(=O)O' --output features.npy
-```
-
-The output contains pooled **h512** vectors, in input order. The contrastive projection **z128** is not used for prediction. See [checkpoint hashes](src/sail_smiles/resources/checkpoints.json) and [local export instructions](docs/training.md). Hashes identify files; they are not download links.
 
 ## Experiments
 
