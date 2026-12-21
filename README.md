@@ -6,7 +6,7 @@ Mengxin Yang and Haichao Wu
 
 [Data preparation](docs/data.md) · [Training and inference](docs/training.md) · [Reproduce figures and tables](docs/reproduction.md) · [Validation and limits](docs/validation.md)
 
-In a batch of SMILES strings, two views of the same molecule are a positive pair. But what should happen to two *different* molecules that share much of their structure? SAIL-SMILES keeps molecular identity as the primary target and allocates a small, fixed share of probability to structurally similar molecules **only when eligible neighbors occur in the batch**.
+Similarity-Aware Identity Learning for SMILES (SAIL-SMILES) is a chemistry-guided contrastive pretraining framework that preserves molecular identity as the primary learning signal while incorporating structural similarity as complementary supervision. The model shifts a small, fixed share of the target probability from the paired SMILES view to structurally similar molecules **only when eligible neighbors occur in the batch**.
 
 ![Two augmented SMILES views pass through a shared encoder and projection. A separate structure branch guides batching and target probabilities. The pooled encoder is used for downstream prediction.](docs/architecture.svg)
 
